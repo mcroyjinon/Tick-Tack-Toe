@@ -16,6 +16,14 @@ class TickTackToe:
 
         self.print_game_state()
 
+    def place_move(self, placement: tuple[int,int], move: str) -> None:
+        column, row = placement
+        self.spots[column][row] = move
+
+        self.print_game_state()
+        print()
+        print(self.check_game_state())
+
     def print_game_state(self) -> None:
         print()
         for column_num in range(len(self.spots)):
@@ -56,4 +64,3 @@ class TickTackToe:
 if __name__ == '__main__':
     game = TickTackToe()
 
-    print(game.check_game_state())
