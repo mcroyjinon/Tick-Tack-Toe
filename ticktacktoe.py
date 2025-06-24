@@ -5,8 +5,9 @@ class TickTackToe:
     games: list[TickTackToe] = []
 
     
-    def __init__(self) -> None:
+    def __init__(self, game_name: str) -> None:
         self.games.append(self)
+        self.game_name: str = game_name
 
         self.spots: list[list[str,str,str]] = [
             [' ', ' ', ' '],
@@ -21,7 +22,6 @@ class TickTackToe:
         self.spots[column][row] = move
 
         self.print_game_state()
-        print()
         print(self.check_game_state())
 
     def print_game_state(self) -> None:
@@ -29,6 +29,7 @@ class TickTackToe:
         for column_num in range(len(self.spots)):
             print('|'.join(self.spots[column_num]))
             print('-+-+-' if column_num != 2 else '')
+        print('\n-----------------')
 
     def check_game_state(self) -> str:
         status: str = ''
@@ -62,5 +63,4 @@ class TickTackToe:
 
 
 if __name__ == '__main__':
-    game = TickTackToe()
-
+    pass
